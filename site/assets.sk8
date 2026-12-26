@@ -32,7 +32,7 @@ export constant drawing = Asset({ path: '/hero.svg', file: embedFile('assets/her
 /// Prism, which colours the code blocks, and the Skate grammar it loads
 /// after it. The grammar is the copy frozen into the release's docs
 /// (`docs/<minor>/prism-skate.js`), and Prism itself `docs/site/prism.js`:
-/// a test of the repository checks that both are the same bytes.
+/// `make test` checks that both are the same bytes as in the release's tag.
 export constant prism = createHashedAsset(embedFile('assets/prism.js'));
 export constant grammar = createHashedAsset(embedFile('assets/prism-skate.js'));
 

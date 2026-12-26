@@ -1,6 +1,6 @@
 // Snippets read from files written here: which lines are shown, and
 // the markers that stop the homepage loading. That the real snippets
-// compile is `make homepage-test`'s, which checks and tests the
+// compile is `make test`'s, which checks and tests the
 // examples app, and checks that a broken copy of a snippet fails.
 
 import @skate.test [assertEqual, describe, test];

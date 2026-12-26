@@ -4,7 +4,7 @@
 //! examples app, `examples/src/`, or of the code that `skate check`
 //! refuses, `examples/refused/`.
 //!
-//! So `make homepage-test` tests the code that the page shows. For the
+//! So `make test` tests the code that the page shows. For the
 //! refused code, it checks that each error has the code its comment
 //! names.
 //!

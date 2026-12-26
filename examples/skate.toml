@@ -4,7 +4,7 @@ skate = '0.5'
 # The code the homepage shows, as a small app of its own: a shop with a
 # search page, a product, an order, a sign-in, a total, and a test.
 # It's checked and tested with the homepage's release (`make
-# homepage-test`), so a snippet that stops compiling, or a test that
+# test`), so a snippet that stops compiling, or a test that
 # stops passing, fails it.
 #
 # The homepage shows the lines between `// snippet: <name>` and

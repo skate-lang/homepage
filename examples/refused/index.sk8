@@ -1,7 +1,7 @@
 // Code `skate check` refuses, for the homepage's refused card: each
 // marked line is refused with the code its comment names. It's in no
 // project, so an editor checks only its syntax and layout; `make
-// homepage-test` checks it as a project of its own, with a `skate.toml`
+// test` checks it as a project of its own, with a `skate.toml`
 // that grants nothing, and fails unless each commented line gives
 // exactly its code and nothing else is reported.
 

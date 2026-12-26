@@ -15,9 +15,7 @@ export type Links = { docs: string, packages: string };
 
 /// The release the homepage describes, such as `0.4.1`, from
 /// `release.toml`, and its minor version, such as `0.4`, which names its
-/// docs. `tagged = false` in that file isn't read, because the page is
-/// the same with or without it. The page is deployed only after the
-/// release.
+/// docs.
 export type Release = { version: string, minor: string };
 
 /// The whole site.

@@ -4,7 +4,7 @@
 # name are shown one after another), with the label above it, its
 # heading and a sentence about it. `refused/` holds code `skate check`
 # refuses, each line with a comment naming the code it's refused with,
-# which `make homepage-test` checks. A marked region missing from this
+# which `make test` checks. A marked region missing from this
 # list, or a name here that nothing marks, stops the homepage loading.
 
 [[snippets]]

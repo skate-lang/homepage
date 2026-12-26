@@ -1,10 +1,8 @@
 // The homepage as it's served, from the embedded files, under the
 // development profile's parameters (`skate test` runs under
 // `development`). That `assets/prism-skate.js` is the release's frozen
-// grammar, `docs/<minor>/prism-skate.js` (or, before the release is
-// tagged, the live one in `editors/prism/`), is checked from outside
-// this project, which can't read the docs: by the repository's tests
-// and by `make homepage-test`.
+// grammar, `docs/<minor>/prism-skate.js` in Skate's repository, is
+// checked by `make test`, since this project can't read that file.
 
 import @skate.embed [embedFile];
 import @skate.http [Headers, Request, Response];

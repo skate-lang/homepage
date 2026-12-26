@@ -3,23 +3,12 @@ skate = '0.5'
 source = 'site'
 
 # Skate's homepage: the landing page, Install, and News, served by the
-# app in `site/`. Unlike the rest of the repository, it's pinned to the
-# latest release, the one `release.toml` names, not to the version that
-# main carries. The `skate` line above is that release's minor. The
-# programs that check, test, and serve the homepage are built from the
-# release's tag. From the repository's root:
-#
-#   make homepage        serves it at http://127.0.0.1:8900, rebuilding
-#                        as a file is edited
-#   make homepage-test   checks and tests it, and its examples
-#
-# Both build `skate` from the tag the first time, into
-# `target/toolchain/v<version>/`. Before the release is tagged
-# (`tagged = false` in `release.toml`), they use this checkout's
-# programs instead. `make release` moves the `skate` line and
-# `release.toml` to each version it releases. The code the landing
-# page shows is the examples app's, in `examples/`, a project of its
-# own, checked and tested with the same programs.
+# app in `site/`. It describes the latest release, the one that
+# `release.toml` names, and that release's programs check, test, and
+# serve it. The `skate` line above is the release's minor. README.md has
+# the commands. The code the landing page shows is the examples app's, in
+# `examples/`, a project of its own, checked and tested with the same
+# programs.
 
 # Where the docs site and Park are, with no `/` at the end. In
 # development, the copies served beside this one.

@@ -32,7 +32,7 @@ import snippets [buildSnippets, ExampleFile];
 constant readText = (file: EmbeddedFile): string =>
     string(file.contents) ?? panic(`{file.path} is UTF-8`);
 
-// The release the homepage describes, which `make release` moves.
+// The release the homepage describes.
 constant release = try readRelease(readText(embedFile('release.toml')));
 
 // Where the docs site and Park are: the profile's parameters, so

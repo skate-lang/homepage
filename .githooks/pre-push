@@ -1,0 +1,20 @@
+#!/bin/sh
+# Runs `make test` before every push. Skip once with
+# `git push --no-verify`. To push a branch that prepares the homepage for
+# a version that isn't released, use `UNRELEASED=1 git push`.
+
+fail() {
+    printf '\npre-push: %s\n' "$1" >&2
+    printf '  (To push anyway, use `git push --no-verify`.)\n' >&2
+    exit 1
+}
+
+# The tests read the working tree, not the commits being pushed.
+git diff --quiet && git diff --cached --quiet ||
+    fail "the working tree has uncommitted changes, and the tests would read them. Commit or stash them first."
+
+printf 'pre-push: checking and testing the homepage\n' >&2
+output=$(make --no-print-directory test 2>&1) || {
+    printf '%s\n' "$output" >&2
+    fail "the homepage isn't ready to push (see above). \`make test\` runs the same checks."
+}

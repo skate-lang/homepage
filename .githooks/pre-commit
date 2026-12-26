@@ -1,0 +1,34 @@
+#!/bin/sh
+# Checks the staged .sk8 files, with the programs of the release that
+# release.toml names. Building those is too slow for a commit, so if they
+# aren't built, it says so, and the push checks everything. Skip once with
+# `git commit --no-verify`.
+
+# Named as they are, not quoted. The refused card's code is refused on
+# purpose: `make test` checks it.
+files=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACM -- '*.sk8' ':!examples/refused/')
+[ -n "$files" ] || exit 0
+
+version=$(sed -n "s/^version = '\([0-9.]*\)'$/\1/p" release.toml)
+skate=${SKATE_REPO:-$HOME/Projects/skate}
+if [ "${UNRELEASED-}" = 1 ]; then
+    programs=$(tools/programs.sh) || exit 1
+else
+    programs="$skate/target/toolchain/v$version/bin"
+fi
+check="$programs/skate-check"
+if [ ! -x "$check" ]; then
+    printf 'pre-commit: not checked: the programs of Skate %s are not in %s. `make test` builds them, or says what is missing.\n' "$version" "$skate" >&2
+    exit 0
+fi
+
+# One file at a time: the site and the examples are two projects, and
+# `skate check` checks one project per run.
+for file in $files; do
+    "$check" --quiet --no-lint "$file" || {
+        printf '\npre-commit: skate check %s reported the problems above.\n' "$version" >&2
+        printf '  Fix them, stage the changes and commit again.\n' >&2
+        printf '  (To commit anyway, use `git commit --no-verify`.)\n' >&2
+        exit 1
+    }
+done
